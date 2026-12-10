@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ee">
+  <title>番茄鐘</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="timer-app" aria-label="番茄鐘計時器">
+    <header class="topline">
+      <div class="brand"><span class="tomato" aria-hidden="true">●</span><span>pomodoro</span></div>
+      <span class="session-count" id="sessionCount">第 1 回合</span>
+    </header>
+
+    <section class="timer-card" aria-live="polite">
+      <nav class="mode-switch" aria-label="計時模式">
+        <button class="mode active" data-mode="focus" type="button">專注</button>
+        <button class="mode" data-mode="break" type="button">休息</button>
+      </nav>
+      <div class="dial" id="dial">
+        <svg class="progress-ring" viewBox="0 0 280 280" aria-hidden="true">
+          <circle class="ring-track" cx="140" cy="140" r="128" />
+          <circle class="ring-progress" id="ring" cx="140" cy="140" r="128" />
+        </svg>
+        <div class="dial-content">
+          <div class="time" id="time">25:00</div>
+          <div class="state" id="state">準備開始</div>
+        </div>
+      </div>
+      <button class="start-button" id="start" type="button">開始專注 <span aria-hidden="true">↗</span></button>
+      <button class="reset-button" id="reset" type="button" aria-label="重新計時">重新計時</button>
+    </section>
+
+    <section class="customize" aria-label="自訂時間">
+      <div class="section-heading"><span>自訂時間</span><span class="tiny-dot"></span></div>
+      <div class="duration-fields">
+        <label class="duration-field"><span class="field-icon focus-icon" aria-hidden="true">✳</span><span class="field-name">專注</span><span class="number-wrap"><input id="focusMinutes" type="number" min="1" max="180" value="25" aria-label="專注分鐘"><span>分</span></span></label>
+        <label class="duration-field"><span class="field-icon break-icon" aria-hidden="true">☁</span><span class="field-name">休息</span><span class="number-wrap"><input id="breakMinutes" type="number" min="1" max="60" value="5" aria-label="休息分鐘"><span>分</span></span></label>
+      </div>
+    </section>
+    <section class="month-history" aria-label="每月專注紀錄">
+      <div class="month-heading">
+        <strong id="monthLabel">本月紀錄</strong>
+        <div class="month-nav">
+          <button id="monthPrev" type="button" aria-label="上個月">‹</button>
+          <button id="monthNext" type="button" aria-label="下個月">›</button>
+        </div>
+      </div>
+      <div class="weekday-grid" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+      <div class="month-grid" id="monthGrid" role="grid" aria-label="每月每日專注分鐘數"></div>
+    </section>
+    <section class="noise-panel" aria-label="白噪音控制">
+      <div class="noise-symbol" aria-hidden="true">≈</div>
+      <div class="noise-copy"><strong>白噪音</strong><span id="noiseState">柔和底噪 · 關閉</span></div>
+      <button class="upload-audio" id="chooseNoise" type="button" title="選擇音檔" aria-label="選擇自己的音檔">↑</button>
+      <input id="noiseFile" class="file-input" type="file" accept="audio/*" aria-label="選擇音檔">
+      <input class="volume-slider" id="noiseVolume" type="range" min="0" max="100" value="28" aria-label="白噪音音量">
+      <button class="noise-toggle" id="noiseToggle" type="button" aria-label="播放白噪音" aria-pressed="false"><span id="noiseIcon" aria-hidden="true">▶</span></button>
+    </section>
+    <footer><span class="leaf">✦</span> 一次做好一件事</footer>
+  </main>
+</body>
+</html>
